@@ -29,7 +29,7 @@
       
       
       <link rel="icon" href="../../favicon.ico">
-      <meta name="generator" content="zensical-0.1.3">
+      <meta name="generator" content="zensical-0.1.4">
     
     
       
@@ -40,7 +40,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.e2cf241e.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
       
         
           
@@ -1776,6 +1776,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         <code>listen.c2s.tls.cacertfile</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#listenc2stlspartial_chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>listen.c2s.tls.partial_chain</code>
       </span>
     </span>
   </a>
@@ -5716,6 +5727,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#listenc2stlspartial_chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>listen.c2s.tls.partial_chain</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#listenc2stlsdhfile" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -5941,7 +5963,20 @@ You can set the following options in this section:</p>
 <li><strong>Default:</strong> not set</li>
 <li><strong>Example:</strong> <code>tls.cacertfile = "ca.pem"</code></li>
 </ul>
-<p>Path to the X509 PEM file with a CA chain that will be used to verify clients. It won't have any effect if <code>verify_mode</code> is <code>"none"</code>.</p>
+<p>Path to an X509 PEM file containing one or more CA certificates used to verify clients.
+Multiple certificates can be concatenated in the same file.
+It won't have any effect if <code>verify_mode</code> is <code>"none"</code>.
+To trust an intermediate CA without including its root CA, enable <a href="#listenc2stlspartial_chain"><code>partial_chain</code></a>.</p>
+<h3 id="listenc2stlspartial_chain"><code>listen.c2s.tls.partial_chain</code><a class="headerlink" href="#listenc2stlspartial_chain" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Syntax:</strong> boolean</li>
+<li><strong>Default:</strong> <code>false</code></li>
+<li><strong>Example:</strong> <code>tls.partial_chain = true</code></li>
+</ul>
+<p>Allows non-self-signed CA certificates from <code>cacertfile</code>, such as intermediate CAs, to serve as trust anchors when verifying client certificates.
+The client certificate chain is validated up to a matching CA certificate from that file, without requiring its issuer or root CA.
+When set to <code>false</code>, a CA-signed client certificate must have a chain leading to a trusted self-signed root CA.
+This option only has an effect when <code>cacertfile</code> is set and <code>verify_mode</code> is <code>"peer"</code> or <code>"selfsigned_peer"</code>.</p>
 <h3 id="listenc2stlsdhfile"><code>listen.c2s.tls.dhfile</code><a class="headerlink" href="#listenc2stlsdhfile" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Syntax:</strong> string, path in the file system</li>
@@ -6200,7 +6235,7 @@ They need to be defined in the <a href="../../configuration/access/"><code>acces
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.instant","navigation.instant.progress","navigation.top","navigation.footer","content.tabs.link","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.9e76c64c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>
       
       
     
