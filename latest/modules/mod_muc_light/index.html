@@ -5951,21 +5951,33 @@ When disabled, if the last owner leaves the room while other members are still p
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="w">        </span><span class="k">[[modules.mod_muc_light.config_schema]]</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="w">        </span><span class="k">[[modules.mod_muc_light.config_schema]]</span>
 <span class="w">          </span><span class="n">field</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"display-lines"</span>
 <span class="w">          </span><span class="n">integer_value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span>
 <span class="w">          </span><span class="n">internal_key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"display_lines"</span>
+
+<span class="w">        </span><span class="k">[[modules.mod_muc_light.config_schema]]</span>
+<span class="w">          </span><span class="n">field</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"visibility"</span>
+<span class="w">          </span><span class="n">enum_value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"private"</span>
+<span class="w">          </span><span class="n">enum_values</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"private"</span><span class="p">,</span><span class="w"> </span><span class="s2">"public"</span><span class="p">]</span>
 </code></pre></div></td></tr></table></div>
 <p>Defines fields allowed in the room configuration. Each <code>config_schema</code> item is a TOML table with the following keys:</p>
 <ul>
 <li><code>field</code> - mandatory, non-empty string - field name.</li>
-<li><code>string_value</code>, <code>integer_value</code>, <code>float_value</code>, <code>boolean_value</code> - exactly one of them has to be present, depending on the type of the field:<ul>
+<li><code>string_value</code>, <code>integer_value</code>, <code>float_value</code>, <code>boolean_value</code>, <code>enum_value</code> - exactly one of them has to be present, defining the field type and default:<ul>
 <li><code>string_value</code> - string,</li>
 <li><code>integer_value</code> - integer,</li>
 <li><code>float_value</code> - floating-point number,</li>
-<li><code>boolean_value</code> - boolean.</li>
+<li><code>boolean_value</code> - boolean,</li>
+<li><code>enum_value</code> - string, one of the values in <code>enum_values</code>.</li>
 </ul>
 </li>
+<li><code>enum_values</code> - required for enum fields only, a non-empty array of strings specifying the allowed values.</li>
 <li><code>internal_key</code> - optional, non-empty string - field name used in the internal representation, useful only for debugging or custom applications. By default it is the same as <code>field</code>.</li>
 </ul>
 <p>The following internal fields are reserved and have special meaning:</p>
