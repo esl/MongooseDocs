@@ -1871,6 +1871,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#listenc2stlsclient_renegotiation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>listen.c2s.tls.client_renegotiation</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#listenc2stlscrl_files" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -5815,6 +5826,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#listenc2stlsclient_renegotiation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>listen.c2s.tls.client_renegotiation</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#listenc2stlscrl_files" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -5983,7 +6005,8 @@ This option only has an effect when <code>cacertfile</code> is set and <code>ver
 <li><strong>Default:</strong> not set</li>
 <li><strong>Example:</strong> <code>tls.dhfile = "dh.pem"</code></li>
 </ul>
-<p>Path to the Diffie-Hellman parameter file.</p>
+<p>Path to the Diffie-Hellman parameter file.
+This option is not compatible with <code>tls.versions = ["tlsv1.3"]</code>.</p>
 <h3 id="listenc2stlsciphers"><code>listen.c2s.tls.ciphers</code><a class="headerlink" href="#listenc2stlsciphers" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Syntax:</strong> string with the OpenSSL cipher suite specification</li>
@@ -6032,6 +6055,21 @@ This allows to use other methods of authentication (like SASL) later as part of 
 <li><strong>Example:</strong> <code>tls.versions = ["tlsv1.2", "tlsv1.3"]</code></li>
 </ul>
 <p>TLS versions to use with StartTLS or TLS. For allowed values, see the <a href="https://erlang.org/doc/man/ssl.html#type-protocol_version">Erlang/OTP SSL documentation</a></p>
+<h3 id="listenc2stlsclient_renegotiation"><code>listen.c2s.tls.client_renegotiation</code><a class="headerlink" href="#listenc2stlsclient_renegotiation" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Syntax:</strong> boolean</li>
+<li><strong>Default:</strong> not set</li>
+<li><strong>Example:</strong> <code>tls.client_renegotiation = false</code></li>
+</ul>
+<p>Controls whether clients can initiate TLS renegotiation in TLS 1.2 and earlier.
+When omitted, client-initiated renegotiation is allowed.
+Set it to <code>false</code> to disable client-initiated renegotiation and reduce the associated denial-of-service attack surface.
+This option is not compatible with <code>tls.versions = ["tlsv1.3"]</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Disabling client-initiated renegotiation can affect long-lived connections whose clients need to renegotiate before reaching cipher usage limits.
+See the <a href="https://www.erlang.org/doc/apps/ssl/ssl.html#t:server_option_pre_tls13/0">Erlang/OTP SSL documentation</a> for details.</p>
+</div>
 <h3 id="listenc2stlscrl_files"><code>listen.c2s.tls.crl_files</code><a class="headerlink" href="#listenc2stlscrl_files" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Syntax:</strong> array of strings, paths in the file system</li>
