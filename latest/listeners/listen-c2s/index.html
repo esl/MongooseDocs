@@ -29,7 +29,7 @@
       
       
       <link rel="icon" href="../../favicon.ico">
-      <meta name="generator" content="zensical-0.1.5">
+      <meta name="generator" content="zensical-0.1.6">
     
     
       
@@ -40,7 +40,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
       
         
           
@@ -67,7 +67,7 @@
     
       <link rel="stylesheet" href="../../css/custom.css">
     
-    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -1715,6 +1715,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         <code>listen.c2s.allowed_auth_methods</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#listenc2sinvalid_from_policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>listen.c2s.invalid_from_policy</code>
       </span>
     </span>
   </a>
@@ -5676,6 +5687,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#listenc2sinvalid_from_policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>listen.c2s.invalid_from_policy</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -5943,6 +5965,20 @@ newer software save a round trip.</p>
 This option allows to enable only some backends.
 It is useful, if you want to have several listeners for different type of users (for example, some users use PKI while other users use LDAP auth).
 Same syntax as for <a href="../../configuration/auth/#authmethods"><code>auth.methods</code></a> option.</p>
+<h3 id="listenc2sinvalid_from_policy"><code>listen.c2s.invalid_from_policy</code><a class="headerlink" href="#listenc2sinvalid_from_policy" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Syntax:</strong> string, one of <code>"reject"</code>, <code>"strip"</code></li>
+<li><strong>Default:</strong> <code>"reject"</code></li>
+<li><strong>Example:</strong> <code>invalid_from_policy = "strip"</code></li>
+</ul>
+<p>Controls how stanzas with an invalid <code>from</code> attribute are handled after session establishment.
+An invalid value is either a malformed JID or a JID that does not match the authenticated session:
+a bare JID must match the user's bare JID, and a full JID must match the session's full JID.</p>
+<ul>
+<li><code>reject</code> - sends an <code>invalid-from</code> stream error and closes the connection.</li>
+<li><code>strip</code> - removes the invalid <code>from</code> attribute and processes the stanza as if the client had omitted it.</li>
+</ul>
+<p>This option does not affect validation of the <code>from</code> attribute in the stream header.</p>
 <h2 id="tls-options-for-c2s">TLS options for C2S<a class="headerlink" href="#tls-options-for-c2s" title="Permanent link">&para;</a></h2>
 <p>To enable TLS, a TOML subsection called <code>tls</code> has to be present in the listener options.
 To disable TLS, make sure that the section is not present, and no TLS options are set.
@@ -6273,7 +6309,7 @@ They need to be defined in the <a href="../../configuration/access/"><code>acces
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.instant","navigation.instant.progress","navigation.top","navigation.footer","content.tabs.link","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
       
       
     
